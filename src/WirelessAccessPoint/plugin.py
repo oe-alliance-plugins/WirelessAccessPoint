@@ -1,7 +1,7 @@
 from Screens.Screen import Screen
 from Components.ConfigList import ConfigListScreen
 from Components.config import ConfigSubsection, getConfigListEntry, ConfigSelection, ConfigIP, ConfigInteger
-from Components.config import ConfigText, ConfigYesNo, ConfigPassword
+from Components.config import ConfigText, ConfigYesNo, ConfigPassword, NoSave
 from Components.ActionMap import ActionMap
 from Screens.MessageBox import MessageBox
 from Screens.Standby import TryQuitMainloop
@@ -24,9 +24,8 @@ def printDebugMsg(msg):
 		print("[Wireless Access Point] ", msg)
 
 
-class fixedValue:
-	def __init__(self, value=""):
-		self.value = value
+def fixedValue(value=""):
+	return NoSave(ConfigText(default=value, fixed_size=False))  # A ConfigSubsection only accepts config elements.
 
 
 ORIG_HOSTAPD_CONF = resolveFilename(SCOPE_PLUGINS, "SystemPlugins/WirelessAccessPoint/hostapd.conf.orig")
